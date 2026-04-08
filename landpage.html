@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lebab | Experiência Ultra Mandarim 乐巴</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&family=Noto+Sans+SC:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #FF0000;
+            --primary-glow: rgba(255, 0, 0, 0.5);
+            --kids: #00F2FF;
+            --gold: #FFD700;
+            --bg: #030303;
+            --card-bg: rgba(20, 20, 20, 0.6);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #FFFFFF;
+            --text-dim: #949494;
+            --whatsapp: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        body { 
+            background-color: var(--bg); 
+            color: var(--text); 
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- AURORA BACKGROUND --- */
+        .aurora {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; overflow: hidden; filter: blur(100px); opacity: 0.4;
+        }
+        .aurora div { position: absolute; width: 50vw; height: 50vw; border-radius: 50%; }
+        .blob1 { background: var(--primary); top: -20%; right: -10%; animation: move 20s infinite alternate; }
+        .blob2 { background: #4b0000; bottom: -10%; left: -10%; animation: move 25s infinite alternate-reverse; }
+        @keyframes move { from { transform: translate(0, 0); } to { transform: translate(20%, 20%); } }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            height: 90px; display: flex; justify-content: space-between; align-items: center;
+            backdrop-filter: blur(20px); position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-weight: 800; font-size: 1.5rem; text-decoration: none; color: #fff; letter-spacing: -1px; }
+        .logo span { color: var(--primary); }
+
+        /* --- BUTTONS --- */
+        .btn-group { display: flex; gap: 16px; justify-content: center; align-items: center; }
+        
+        .btn-prime {
+            background: var(--primary); color: #fff; padding: 16px 32px; border-radius: 100px;
+            text-decoration: none; font-weight: 700; transition: 0.4s;
+            box-shadow: 0 0 20px var(--primary-glow); border: none;
+            font-size: 0.9rem; display: flex; align-items: center; gap: 8px; cursor: pointer;
+        }
+        .btn-prime:hover { transform: translateY(-3px); box-shadow: 0 0 35px var(--primary); }
+
+        .btn-sec {
+            background: rgba(255,255,255,0.05); color: #fff; padding: 16px 32px; border-radius: 100px;
+            text-decoration: none; font-weight: 700; transition: 0.3s;
+            border: 1px solid var(--border); font-size: 0.9rem; cursor: pointer;
+        }
+        .btn-sec:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+
+        /* --- HERO --- */
+        .hero { padding: 100px 0 60px; text-align: center; }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 800; line-height: 1.1; letter-spacing: -3px; margin-bottom: 24px; }
+        .hero h1 span { background: linear-gradient(180deg, #fff 30%, #555); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: var(--text-dim); font-size: 1.2rem; max-width: 650px; margin: 0 auto 40px; line-height: 1.6; }
+
+        /* --- BENTO GRID --- */
+        .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 240px); gap: 20px; margin: 60px 0; }
+        .bento-item {
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 32px;
+            padding: 40px; position: relative; overflow: hidden; backdrop-filter: blur(15px);
+            transition: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .bento-item:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-5px); }
+        .bento-item h3 { font-size: 1.4rem; margin-bottom: 12px; }
+        .bento-item p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.5; }
+        .bento-main { grid-column: span 2; }
+        .bento-kids { 
+            grid-column: span 1; grid-row: span 2; 
+            background: linear-gradient(145deg, rgba(0, 242, 255, 0.1), transparent);
+            border-color: rgba(0, 242, 255, 0.2); display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .panda-float { font-size: 5rem; text-align: center; filter: drop-shadow(0 0 20px var(--kids)); }
+
+        /* --- VIDEO SECTION --- */
+        .video-card { background: #000; border-radius: 40px; border: 1px solid var(--border); padding: 15px; margin-top: 40px; }
+        .video-inner {
+            aspect-ratio: 16/9; border-radius: 28px; background: #0a0a0a;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; position: relative; overflow: hidden;
+        }
+        .video-inner img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
+        .play-circle {
+            width: 80px; height: 80px; background: var(--primary); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; z-index: 2;
+            transition: 0.4s; box-shadow: 0 0 40px var(--primary-glow);
+        }
+
+        /* --- PRICING GRID (3 PLANOS) --- */
+        .pricing-section { padding: 100px 0; text-align: center; }
+        .pricing-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px; 
+            align-items: center; 
+            margin-top: 50px;
+        }
+        .price-card {
+            background: var(--card-bg); padding: 45px 35px; border-radius: 40px;
+            border: 1px solid var(--border); backdrop-filter: blur(10px);
+            transition: 0.4s ease; position: relative;
+        }
+        .price-card h4 { text-transform: uppercase; letter-spacing: 2px; font-size: 0.75rem; margin-bottom: 15px; color: var(--text-dim); }
+        .price-card h2 { font-size: 3rem; font-weight: 800; margin-bottom: 30px; }
+        .price-card h2 span { font-size: 1rem; color: var(--text-dim); }
+        
+        .plan-features { list-style: none; text-align: left; margin-bottom: 35px; }
+        .plan-features li { margin-bottom: 14px; font-size: 0.9rem; display: flex; align-items: center; gap: 10px; }
+        .plan-features li.disabled { opacity: 0.3; }
+
+        /* DESTAQUE ELITE */
+        .plan-elite { border: 1.5px solid var(--gold); transform: scale(1.05); z-index: 5; background: rgba(30, 30, 30, 0.7); }
+        .plan-elite h4 { color: var(--gold); font-weight: 800; }
+        .badge { 
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            background: var(--gold); color: #000; padding: 4px 15px; border-radius: 20px;
+            font-size: 0.7rem; font-weight: 800;
+        }
+
+        /* --- FOOTER & WHATSAPP --- */
+        footer { padding: 80px 0; border-top: 1px solid var(--border); text-align: center; }
+        .social-links { display: flex; justify-content: center; gap: 20px; margin: 25px 0; }
+        .social-links a { color: white; font-size: 1.3rem; opacity: 0.5; transition: 0.3s; }
+        .social-links a:hover { opacity: 1; color: var(--primary); transform: translateY(-3px); }
+
+        .wpp-float {
+            position: fixed; bottom: 30px; right: 30px; z-index: 999;
+            width: 60px; height: 60px; background: var(--whatsapp);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.8rem; text-decoration: none;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3); animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- REVEAL --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 1024px) {
+            .pricing-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; gap: 40px; }
+            .plan-elite { transform: scale(1); }
+            .bento-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .bento-main { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aurora">
+        <div class="blob1"></div>
+        <div class="blob2"></div>
+    </div>
+
+    <a href="#" class="wpp-float"><i class="fab fa-whatsapp"></i></a>
+
+    <div class="container">
+        <nav>
+            <a href="#" class="logo">LEBAB<span>.</span></a>
+            <div class="btn-group">
+                <a href="#kids" style="color: var(--kids); text-decoration: none; font-size: 0.75rem; font-weight: 800; margin-right: 10px;">KIDS MODE 🐼</a>
+                <a href="#oferta" class="btn-prime" style="padding: 10px 20px; font-size: 0.8rem;">MATRICULAR</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <h1 class="reveal">O MANDARIM COMO<br><span>VOCÊ NUNCA VIU.</span></h1>
+            <p class="reveal">Uma experiência imersiva que utiliza ciência cognitiva para acelerar sua fluência em até 3x.</p>
+            <div class="btn-group reveal">
+                <a href="#aula" class="btn-prime">Assistir Aula Grátis</a>
+                <a href="#oferta" class="btn-sec">Explorar Planos</a>
+            </div>
+        </section>
+
+        <section class="bento-grid">
+            <div class="bento-item bento-main reveal">
+                <h3>Neural Learning 🧠</h3>
+                <p>Nossa metodologia foca na plasticidade cerebral, permitindo que você pense em mandarim antes mesmo de traduzir.</p>
+            </div>
+            <div class="bento-item bento-kids reveal" id="kids">
+                <div>
+                    <h3 style="color: var(--kids);">Lebab Kids 🐼</h3>
+                    <p>O futuro é bilíngue. Aulas lúdicas para crianças de 5 a 12 anos.</p>
+                </div>
+                <div class="panda-float">🐼</div>
+                <a href="#" style="color: var(--kids); text-decoration: none; font-weight: 800; font-size: 0.8rem;">CONHECER →</a>
+            </div>
+            <div class="bento-item reveal">
+                <h3>Business Focus 📈</h3>
+                <p>Prepare-se para o mercado global com foco em etiqueta chinesa.</p>
+            </div>
+            <div class="bento-item reveal">
+                <h3>Nativos 24h 💬</h3>
+                <p>Tire suas dúvidas via áudio diretamente com professores nativos.</p>
+            </div>
+        </section>
+
+        <section id="aula" class="reveal" style="text-align: center; padding: 40px 0;">
+            <h2 style="font-size: 2.2rem; margin-bottom: 10px;">Deguste o <span>Método.</span></h2>
+            <p style="color: var(--text-dim); margin-bottom: 30px;">Assista à Aula 01 e sinta a diferença na prática.</p>
+            <div class="video-card">
+                <div class="video-inner">
+                    <img src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&fit=crop&w=1200&q=80" alt="Video">
+                    <div class="play-circle"><i class="fas fa-play" style="color: white; font-size: 1.5rem;"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="oferta" class="pricing-section reveal">
+            <h2 style="font-size: 2.5rem;">Planos para sua <span>Evolução.</span></h2>
+            
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h4>Start</h4>
+                    <h2>R$ 47<span>/mês</span></h2>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> HSK 1 e 2 Completos</li>
+                        <li><i class="fas fa-check"></i> Acesso à Plataforma</li>
+                        <li><i class="fas fa-check"></i> Exercícios de Escrita</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Mentorias ao Vivo</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Módulo Kids</li>
+                    </ul>
+                    <a href="#" class="btn-sec" style="display: block; width: 100%;">COMEÇAR</a>
+                </div>
+
+                <div class="price-card plan-elite">
+                    <div class="badge">RECOMENDADO</div>
+                    <h4>Elite</h4>
+                    <h2>R$ 97<span>/mês</span></h2>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check" style="color: var(--gold)"></i> Tudo do Plano Start</li>
+                        <li><i class="fas fa-check" style="color: var(--gold)"></i> Zero ao HSK 6 (Fluência)</li>
+                        <li><i class="fas fa-check" style="color: var(--gold)"></i> Mentorias Semanais</li>
+                        <li><i class="fas fa-check" style="color: var(--gold)"></i> Área Kids Inclusa</li>
+                        <li><i class="fas fa-check" style="color: var(--gold)"></i> Suporte VIP Nativos</li>
+			<li><i class="fas fa-check" style="color: var(--gold)"></i> Certificado Reconhecido</li>
+                    </ul>
+                    <a href="#" class="btn-prime" style="width: 100%; justify-content: center;">QUERO SER ELITE</a>
+                </div>
+
+                <div class="price-card">
+                    <h4>Black</h4>
+                    <h2>R$ 197<span>/mês</span></h2>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Tudo do Plano Elite</li>
+                        <li><i class="fas fa-check"></i> 1 Aula Particular Mensal</li>
+                        <li><i class="fas fa-check"></i> Módulo Business Pro</li>
+                        <li><i class="fas fa-check"></i> Analisador de Tom IA</li>
+                        <li><i class="fas fa-check"></i> Certificado Reconhecido</li>
+                    </ul>
+                    <a href="#" class="btn-sec" style="display: block; width: 100%;">SER BLACK</a>
+                </div>
+            </div>
+            <p style="margin-top: 30px; font-size: 0.8rem; color: #444;">*Todos os planos possuem garantia de 7 dias.</p>
+        </section>
+
+        <footer>
+            <div class="logo">LEBAB<span>.</span></div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p style="color: var(--text-dim); font-size: 0.75rem;">&copy; 2026 Lebab - Educação Global Ltda.</p>
+        </footer>
+    </div>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
